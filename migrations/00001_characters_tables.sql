@@ -39,7 +39,7 @@ CREATE TABLE attribute_values (
 );
 
 
-CREATE TABLE characters_values (
+CREATE TABLE character_values (
   character_id  INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
   value_id      INTEGER NOT NULL REFERENCES attribute_values(id),
   is_ambiguous  BOOLEAN NOT NULL DEFAULT false,
@@ -57,9 +57,9 @@ CREATE TABLE band_values (
 
 -- +goose Down
 DROP TABLE band_values;
-DROP TABLE characters_values;
+DROP TABLE character_values;
 DROP TABLE attribute_values;
-DROP TABLE attribute;
+DROP TABLE attributes;
 DROP TABLE characters;
 DROP TABLE bands;
 DROP TABLE franchises;
