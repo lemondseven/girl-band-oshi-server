@@ -5,6 +5,7 @@ import (
 
 	"github.com/lemondseven/girl-band-oshi-server/internal/database"
 	handler "github.com/lemondseven/girl-band-oshi-server/internal/handlers"
+	"github.com/lemondseven/girl-band-oshi-server/internal/service"
 )
 
 func Setup(dbConn *database.Queries) *gin.Engine {
@@ -13,7 +14,10 @@ func Setup(dbConn *database.Queries) *gin.Engine {
 		"127.0.0.1",
 	})
 
+	gameService := service.NewGames(dbConn)
+
 	r.GET("/", handler.Health)
+	GamesRouter(r, gameService)
 
 	return r
 }
