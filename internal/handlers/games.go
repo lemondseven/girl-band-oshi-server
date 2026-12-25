@@ -1,10 +1,14 @@
 package handler
 
 import (
+	"errors"
+	"log"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 	"github.com/lemondseven/girl-band-oshi-server/internal/domain"
+	dto "github.com/lemondseven/girl-band-oshi-server/internal/dto/common"
+	gamesdto "github.com/lemondseven/girl-band-oshi-server/internal/dto/games"
 )
 
 type GameHandler struct {
@@ -18,7 +22,13 @@ func NewGames(gameService domain.GameService) *GameHandler {
 }
 
 func (g GameHandler) Create(ctx *gin.Context) {
-	ctx.Status(http.StatusNotImplemented)
+	step, err := g.gameService.Create(ctx.Request.Context())
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusCreated, &dto.ResponseSuccess[gamesdto.GameStep]{Code: http.StatusCreated, Message: "OK", Data: step})
 }
 
 func (g GameHandler) Get(ctx *gin.Context) {
@@ -26,7 +36,21 @@ func (g GameHandler) Get(ctx *gin.Context) {
 }
 
 func (g GameHandler) Answer(ctx *gin.Context) {
-	ctx.Status(http.StatusNotImplemented)
+	var req gamesdto.AnswerRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		ctx.JSON(http.StatusBadRequest, &dto.ResponseError[any]{
+			Code: http.StatusBadRequest, Message: "number is required and answer must be yes, no, or maybe",
+		})
+		return
+	}
+
+	step, err := g.gameService.Answer(ctx.Request.Context(), ctx.Param("id"), req.Number, domain.Answer(req.Answer))
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.GameStep]{Code: http.StatusOK, Message: "OK", Data: step})
 }
 
 func (g GameHandler) Feedback(ctx *gin.Context) {
@@ -35,4 +59,17 @@ func (g GameHandler) Feedback(ctx *gin.Context) {
 
 func (g GameHandler) Reveal(ctx *gin.Context) {
 	ctx.Status(http.StatusNotImplemented)
+}
+
+func respondError(ctx *gin.Context, err error) {
+	code, message := http.StatusInternalServerError, "internal server error"
+	switch {
+	case errors.Is(err, domain.ErrGameNotFound):
+		code, message = http.StatusNotFound, err.Error()
+	case errors.Is(err, domain.ErrInvalidStep):
+		code, message = http.StatusConflict, err.Error()
+	default:
+		log.Printf("%s %s: %v", ctx.Request.Method, ctx.FullPath(), err)
+	}
+	ctx.JSON(code, &dto.ResponseError[any]{Code: code, Message: message})
 }

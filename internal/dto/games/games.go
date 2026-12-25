@@ -1,7 +1,8 @@
 package gamesdto
 
 type AnswerRequest struct {
-	Answer string `json:"answer" binding:"required,oneof yes no maybe"`
+	Number int32  `json:"number" binding:"required,min=1"`
+	Answer string `json:"answer" binding:"required,oneof=yes no maybe"`
 }
 
 type FeedbackRequest struct {
