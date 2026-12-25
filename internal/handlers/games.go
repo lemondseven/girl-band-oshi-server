@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"github.com/lemondseven/girl-band-oshi-server/internal/domain"
 )
@@ -15,8 +17,22 @@ func NewGames(gameService domain.GameService) *GameHandler {
 	}
 }
 
-func (g GameHandler) Create(ctx *gin.Context)   {}
-func (g GameHandler) Get(ctx *gin.Context)      {}
-func (g GameHandler) Answer(ctx *gin.Context)   {}
-func (g GameHandler) Feedback(ctx *gin.Context) {}
-func (g GameHandler) Reveal(ctx *gin.Context)   {}
+func (g GameHandler) Create(ctx *gin.Context) {
+	ctx.Status(http.StatusNotImplemented)
+}
+
+func (g GameHandler) Get(ctx *gin.Context) {
+	ctx.Status(http.StatusNotImplemented)
+}
+
+func (g GameHandler) Answer(ctx *gin.Context) {
+	ctx.Status(http.StatusNotImplemented)
+}
+
+func (g GameHandler) Feedback(ctx *gin.Context) {
+	ctx.Status(http.StatusNotImplemented)
+}
+
+func (g GameHandler) Reveal(ctx *gin.Context) {
+	ctx.Status(http.StatusNotImplemented)
+}

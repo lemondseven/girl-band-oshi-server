@@ -1,20 +1,22 @@
 package router
 
 import (
+	"database/sql"
+
 	"github.com/gin-gonic/gin"
 
-	"github.com/lemondseven/girl-band-oshi-server/internal/database"
+	"github.com/lemondseven/girl-band-oshi-server/internal/engine"
 	handler "github.com/lemondseven/girl-band-oshi-server/internal/handlers"
 	"github.com/lemondseven/girl-band-oshi-server/internal/service"
 )
 
-func Setup(dbConn *database.Queries) *gin.Engine {
+func Setup(sqlDb *sql.DB, engine *engine.Engine) *gin.Engine {
 	r := gin.Default()
 	r.SetTrustedProxies([]string{
 		"127.0.0.1",
 	})
 
-	gameService := service.NewGames(dbConn)
+	gameService := service.NewGames(sqlDb, engine)
 
 	r.GET("/", handler.Health)
 	GamesRouter(r, gameService)
