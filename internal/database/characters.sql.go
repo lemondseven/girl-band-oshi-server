@@ -10,6 +10,22 @@ import (
 	"database/sql"
 )
 
+const getCharacter = `-- name: GetCharacter :one
+SELECT id, name FROM characters WHERE id = $1
+`
+
+type GetCharacterRow struct {
+	ID   int32
+	Name string
+}
+
+func (q *Queries) GetCharacter(ctx context.Context, id int32) (GetCharacterRow, error) {
+	row := q.db.QueryRowContext(ctx, getCharacter, id)
+	var i GetCharacterRow
+	err := row.Scan(&i.ID, &i.Name)
+	return i, err
+}
+
 const listCharacterFacts = `-- name: ListCharacterFacts :many
 SELECT cv.character_id, av.attribute_id, cv.value_id, cv.is_ambiguous
   FROM character_values cv
@@ -43,6 +59,42 @@ func (q *Queries) ListCharacterFacts(ctx context.Context) ([]ListCharacterFactsR
 			&i.ValueID,
 			&i.IsAmbiguous,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listCharacterOptions = `-- name: ListCharacterOptions :many
+SELECT c.id, c.name, b.name AS band
+  FROM characters c
+  JOIN bands b ON b.id = c.band_id
+  ORDER BY c.name, b.name
+`
+
+type ListCharacterOptionsRow struct {
+	ID   int32
+	Name string
+	Band string
+}
+
+func (q *Queries) ListCharacterOptions(ctx context.Context) ([]ListCharacterOptionsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listCharacterOptions)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListCharacterOptionsRow
+	for rows.Next() {
+		var i ListCharacterOptionsRow
+		if err := rows.Scan(&i.ID, &i.Name, &i.Band); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
