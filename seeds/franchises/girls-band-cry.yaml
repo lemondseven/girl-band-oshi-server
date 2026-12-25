@@ -1,0 +1,73 @@
+franchise: "Girls Band Cry"
+bands:
+  - name: "Togenashi Togeari"
+    values:
+      genre: ["rock"]
+      era: ["modern"]
+      member_count: ["5"]
+    characters:
+      - name: "Nina Iseri"
+        values:
+          band: ["Togenashi Togeari"]
+          hair_color: ["brown?", "purple"]
+          hair_style: ["short", "medium-length?", "twintails"]
+          eye_color: ["blue"]
+          height: ["short"]
+          instrument: ["vocals", "guitar?"]
+          personality: ["hot-tempered", "serious?"]
+          school: ["not in school"]
+          clothing_style: ["casual"]
+          hobby: ["collecting"]
+          food: ["vegetables", "tea or coffee"]
+      - name: "Momoka Kawaragi"
+        values:
+          band: ["Togenashi Togeari"]
+          hair_color: ["blonde?", "white", "gray?"]
+          hair_style: ["medium-length", "loose"]
+          eye_color: ["purple"]
+          height: ["tall"]
+          instrument: ["guitar"]
+          personality: ["mature", "cheerful?"]
+          school: ["not in school"]
+          clothing_style: ["tomboyish", "casual"]
+          hobby: ["reading", "watching", "drinking"]
+          food: ["sweets", "meat"]
+      - name: "Subaru Awa"
+        values:
+          band: ["Togenashi Togeari"]
+          hair_color: ["black"]
+          hair_style: ["long", "loose"]
+          eye_color: ["purple"]
+          height: ["average"]
+          instrument: ["drums"]
+          personality: ["cheerful", "mischievous?"]
+          school: ["high school"]
+          clothing_style: ["feminine?", "casual?"]
+          hobby: ["gaming", "browsing the internet"]
+          food: ["vegetables", "fruit"]
+      - name: "Tomo Ebizuka"
+        values:
+          band: ["Togenashi Togeari"]
+          hair_color: ["gray"]
+          hair_style: ["twintails?", "medium-length?"]
+          eye_color: ["red"]
+          height: ["short"]
+          instrument: ["keyboard"]
+          personality: ["aloof", "hot-tempered"]
+          school: ["not in school?"]
+          clothing_style: ["feminine", "gothic?"]
+          hobby: ["animals"]
+          food: ["sweets", "rice"]
+      - name: "Rupa"
+        values:
+          band: ["Togenashi Togeari"]
+          hair_color: ["gray", "green?"]
+          hair_style: ["short"]
+          eye_color: ["gray"]
+          height: ["tall"]
+          instrument: ["bass"]
+          personality: ["easygoing", "gentle", "mature"]
+          school: ["not in school"]
+          clothing_style: ["casual"]
+          hobby: ["reading", "drinking"]
+          food: ["sweets", "junk food"]

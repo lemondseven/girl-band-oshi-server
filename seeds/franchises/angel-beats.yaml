@@ -1,0 +1,63 @@
+franchise: "Angel Beats!"
+bands:
+  - name: "Girls Dead Monster"
+    values:
+      genre: ["rock"]
+      era: ["classic"]
+      member_count: ["4", "5?"]
+    characters:
+      - name: "Masami Iwasawa"
+        values:
+          band: ["Girls Dead Monster"]
+          hair_color: ["red", "pink?"]
+          hair_style: ["short"]
+          eye_color: ["red"]
+          height: ["tall"]
+          instrument: ["guitar", "vocals"]
+          instrument_type: ["Stratocaster"]
+          personality: ["easygoing", "mature", "serious?"]
+          school: ["high school", "afterlife"]
+      - name: "Hisako"
+        values:
+          band: ["Girls Dead Monster"]
+          hair_color: ["brown"]
+          hair_style: ["long", "ponytail"]
+          eye_color: ["gray"]
+          height: ["tall"]
+          instrument: ["guitar"]
+          instrument_type: ["Jazzmaster"]
+          personality: ["confident", "hot-tempered?"]
+          school: ["high school", "afterlife"]
+          hobby: ["gaming"]
+      - name: "Shiori Sekine"
+        values:
+          band: ["Girls Dead Monster"]
+          hair_color: ["blonde"]
+          hair_style: ["long", "loose"]
+          eye_color: ["blue"]
+          instrument: ["bass"]
+          personality: ["mischievous", "cheerful"]
+          school: ["high school", "afterlife"]
+          hobby: ["cooking?"]
+      - name: "Miyuki Irie"
+        values:
+          band: ["Girls Dead Monster"]
+          hair_color: ["purple"]
+          hair_style: ["long", "loose"]
+          eye_color: ["purple"]
+          instrument: ["drums"]
+          personality: ["shy", "gentle"]
+          school: ["high school", "afterlife"]
+      - name: "Yui"
+        values:
+          band: ["Girls Dead Monster"]
+          hair_color: ["pink"]
+          hair_style: ["long", "twintails"]
+          eye_color: ["pink"]
+          height: ["short"]
+          instrument: ["guitar", "vocals"]
+          instrument_type: ["SG"]
+          personality: ["cheerful", "mischievous"]
+          school: ["high school", "afterlife"]
+          clothing_style: ["punk?", "gothic?"]
+          hobby: ["sports"]

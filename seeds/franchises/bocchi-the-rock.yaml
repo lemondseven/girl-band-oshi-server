@@ -1,0 +1,100 @@
+franchise: "Bocchi the Rock!"
+bands:
+  - name: "Kessoku Band"
+    values:
+      genre: ["rock"]
+      era: ["modern", "middle?"]
+      member_count: ["4"]
+    characters:
+      - name: "Hitori Gotoh"
+        values:
+          band: ["Kessoku Band"]
+          hair_color: ["pink"]
+          hair_style: ["long", "loose"]
+          eye_color: ["blue"]
+          height: ["average"]
+          instrument: ["guitar"]
+          instrument_type: ["Les Paul"]
+          personality: ["shy", "eccentric"]
+          school: ["high school", "Shuka"]
+          clothing_style: ["sporty", "casual?"]
+          hobby: ["browsing the internet?", "music"]
+      - name: "Nijika Ijichi"
+        values:
+          band: ["Kessoku Band"]
+          hair_color: ["blonde"]
+          hair_style: ["long", "side ponytail"]
+          eye_color: ["red", "orange?"]
+          height: ["average"]
+          instrument: ["drums"]
+          personality: ["cheerful", "gentle"]
+          school: ["high school", "Shimokitazawa"]
+          clothing_style: ["casual"]
+      - name: "Ryo Yamada"
+        values:
+          band: ["Kessoku Band"]
+          hair_color: ["blue"]
+          hair_style: ["short"]
+          eye_color: ["yellow"]
+          height: ["tall"]
+          instrument: ["bass"]
+          instrument_type: ["Precision Bass"]
+          personality: ["aloof", "eccentric", "mischievous"]
+          school: ["high school", "Shimokitazawa"]
+          clothing_style: ["casual", "tomboyish?"]
+          hobby: ["music", "fashion?"]
+      - name: "Ikuyo Kita"
+        values:
+          band: ["Kessoku Band"]
+          hair_color: ["red"]
+          hair_style: ["long?", "medium-length", "loose"]
+          eye_color: ["green", "yellow?"]
+          height: ["average"]
+          instrument: ["guitar", "vocals"]
+          instrument_type: ["Les Paul?"]
+          personality: ["cheerful", "confident?"]
+          school: ["high school", "Shuka"]
+          clothing_style: ["feminine?", "casual"]
+          hobby: ["social media"]
+  - name: "SICK HACK"
+    is_npc: true
+    values:
+      genre: ["psychedelic rock", "rock?"]
+      era: ["modern", "middle?"]
+      member_count: ["3"]
+    characters:
+      - name: "Kikuri Hiroi"
+        values:
+          band: ["SICK HACK"]
+          hair_color: ["pink", "purple?"]
+          hair_style: ["long", "braided"]
+          eye_color: ["purple", "pink?"]
+          height: ["average"]
+          instrument: ["bass", "vocals"]
+          personality: ["eccentric", "cheerful", "shy?"]
+          school: ["not in school"]
+          clothing_style: ["casual?"]
+          hobby: ["drinking"]
+      - name: "Eliza Shimizu"
+        values:
+          band: ["SICK HACK"]
+          hair_color: ["blonde"]
+          hair_style: ["long", "medium-length?", "loose"]
+          eye_color: ["blue"]
+          height: ["tall"]
+          instrument: ["guitar"]
+          personality: ["cheerful"]
+          school: ["not in school?"]
+          clothing_style: ["eccentric"]
+          hobby: ["anime"]
+      - name: "Shima Iwashita"
+        values:
+          band: ["SICK HACK"]
+          hair_color: ["black"]
+          hair_style: ["short"]
+          eye_color: ["red"]
+          height: ["tall"]
+          instrument: ["drums"]
+          personality: ["serious", "mature"]
+          school: ["not in school"]
+          clothing_style: ["tomboyish", "casual"]

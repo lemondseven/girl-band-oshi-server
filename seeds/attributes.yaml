@@ -1,0 +1,242 @@
+- key: band
+  level: character
+  template: "Is she a member of {value}?"
+  values:
+    - { value: "Poppin'Party" }
+    - { value: "Afterglow" }
+    - { value: "Hello, Happy World!" }
+    - { value: "Pastel*Palettes" }
+    - { value: "Roselia" }
+    - { value: "Morfonica" }
+    - { value: "RAISE A SUILEN" }
+    - { value: "MyGO!!!!!" }
+    - { value: "Ave Mujica" }
+    - { value: "sumimi" }
+    - { value: "Mugendai Mewtype" }
+    - { value: "millsage" }
+    - { value: "Ikka Dumb Rock!" }
+    - { value: "Glitter*Green" }
+    - { value: "Ho-kago Tea Time" }
+    - { value: "Death Devil" }
+    - { value: "Kessoku Band" }
+    - { value: "SICK HACK" }
+    - { value: "Girls Dead Monster" }
+    - { value: "Togenashi Togeari" }
+
+- key: hair_color
+  level: character
+  template: "Is her hair {value}?"
+  values:
+    - { value: "brown" }
+    - { value: "black" }
+    - { value: "blonde" }
+    - { value: "red" }
+    - { value: "white", text: "Is her hair white or silver?" }
+    - { value: "pink" }
+    - { value: "purple" }
+    - { value: "orange" }
+    - { value: "blue" }
+    - { value: "gray" }
+    - { value: "green" }
+
+- key: hair_style
+  level: character
+  template: "Is her hair {value}?"
+  values:
+    - { value: "medium-length" }
+    - { value: "loose", text: "Does she usually wear her hair down?" }
+    - { value: "long" }
+    - { value: "short" }
+    - { value: "ponytail", text: "Does she have a ponytail?" }
+    - { value: "twintails", text: "Does she have twintails?" }
+    - { value: "side ponytail", text: "Does she have a side ponytail?" }
+    - { value: "braided" }
+    - { value: "buns", text: "Does she wear her hair in buns?" }
+
+- key: eye_color
+  level: character
+  template: "Are her eyes {value}?"
+  values:
+    - { value: "purple" }
+    - { value: "green" }
+    - { value: "red" }
+    - { value: "brown" }
+    - { value: "blue" }
+    - { value: "pink" }
+    - { value: "gray" }
+    - { value: "yellow" }
+    - { value: "orange" }
+    - { value: "white", text: "Are her eyes silver?" }
+
+- key: height
+  level: character
+  template: "Is she {value}?"
+  values:
+    - { value: "average", text: "Is she of average height (153-160 cm)?" }
+    - { value: "tall", text: "Is she tall (over 160 cm)?" }
+    - { value: "short", text: "Is she short (under 153 cm)?" }
+
+- key: instrument
+  level: character
+  template: "Does she play {value} in her band?"
+  values:
+    - { value: "guitar" }
+    - { value: "vocals", text: "Is she a vocalist in her band?" }
+    - { value: "bass" }
+    - { value: "drums" }
+    - { value: "keyboard" }
+    - { value: "DJ", text: "Is she the DJ of her band?" }
+    - { value: "violin" }
+
+- key: instrument_type
+  level: character
+  template: "Is her instrument a {value}?"
+  values:
+    - { value: "Random Star" }
+    - { value: "keytar", text: "Does she sometimes play a keytar?" }
+    - { value: "Les Paul" }
+    - { value: "Jazz Bass" }
+    - { value: "V-shaped", text: "Is her guitar V-shaped?" }
+    - { value: "7-string guitar", text: "Does her guitar have 7 strings?" }
+    - { value: "grand piano" }
+    - { value: "Telecaster" }
+    - { value: "Stratocaster" }
+    - { value: "Mustang" }
+    - { value: "Precision Bass" }
+    - { value: "Jazzmaster" }
+    - { value: "SG", text: "Is her instrument an SG?" }
+
+- key: personality
+  level: character
+  template: "Is she {value}?"
+  values:
+    - { value: "cheerful" }
+    - { value: "clumsy" }
+    - { value: "easygoing" }
+    - { value: "eccentric" }
+    - { value: "shy" }
+    - { value: "gentle" }
+    - { value: "mature" }
+    - { value: "hot-tempered" }
+    - { value: "serious" }
+    - { value: "mischievous" }
+    - { value: "hardworking" }
+    - { value: "confident" }
+    - { value: "aloof" }
+
+- key: school
+  level: character
+  template: "Does she go to {value}?"
+  values:
+    - { value: "high school", text: "Is she in high school?" }
+    - { value: "Hanasakigawa" }
+    - { value: "Haneoka" }
+    - { value: "university", text: "Is she a university student?" }
+    - { value: "Yotsuba" }
+    - { value: "Keiho" }
+    - { value: "Tsukinomori" }
+    - { value: "Geijutsu" }
+    - { value: "Shirayuki" }
+    - { value: "middle school", text: "Is she in middle school?" }
+    - { value: "Kanda Shiroyama" }
+    - { value: "Minase" }
+    - { value: "Sakuragaoka" }
+    - { value: "not in school", text: "Is she no longer in school?" }
+    - { value: "Shuka" }
+    - { value: "Shimokitazawa" }
+    - { value: "afterlife", text: "Is her school in the afterlife?" }
+
+- key: clothing_style
+  level: character
+  template: "Is her fashion style {value}?"
+  values:
+    - { value: "casual" }
+    - { value: "feminine" }
+    - { value: "mature" }
+    - { value: "punk" }
+    - { value: "tomboyish" }
+    - { value: "sporty" }
+    - { value: "elegant" }
+    - { value: "gothic" }
+    - { value: "eccentric" }
+
+- key: hobby
+  level: character
+  template: "Is {value} one of her hobbies?"
+  values:
+    - { value: "karaoke" }
+    - { value: "gardening" }
+    - { value: "sports" }
+    - { value: "crafts" }
+    - { value: "animals", text: "Does she love animals?" }
+    - { value: "gaming" }
+    - { value: "reading" }
+    - { value: "collecting", text: "Does she like collecting things?" }
+    - {
+        value: "watching",
+        text: "Does she like watching movies, shows, or sports?",
+      }
+    - { value: "browsing the internet" }
+    - { value: "sleeping" }
+    - { value: "cooking" }
+    - { value: "fashion" }
+    - { value: "visiting cafes" }
+    - { value: "social media" }
+    - { value: "music" }
+    - { value: "idols", text: "Is she an idol fan?" }
+    - { value: "anime" }
+    - { value: "photography" }
+    - { value: "gourmet food" }
+    - { value: "singing" }
+    - { value: "drinking", text: "Does she love drinking alcohol?" }
+
+- key: food
+  level: character
+  template: "Does she like {value}?"
+  values:
+    - { value: "fried food" }
+    - { value: "rice" }
+    - { value: "meat" }
+    - { value: "sweets" }
+    - { value: "bread" }
+    - { value: "pasta" }
+    - { value: "noodles" }
+    - { value: "curry" }
+    - { value: "tea or coffee" }
+    - { value: "junk food" }
+    - { value: "vegetables" }
+    - { value: "warm milk" }
+    - { value: "spicy food" }
+    - { value: "fish" }
+    - { value: "fruit" }
+
+- key: genre
+  level: band
+  template: "Does her band play {value}?"
+  values:
+    - { value: "pop rock" }
+    - { value: "rock" }
+    - { value: "pop" }
+    - { value: "idol pop" }
+    - { value: "gothic rock" }
+    - { value: "electronic" }
+    - { value: "metal" }
+    - { value: "funk" }
+    - { value: "psychedelic rock" }
+
+- key: era
+  level: band
+  template: "Is her band from the {value} era?"
+  values:
+    - { value: "middle", text: "Did her band debut between 2013 and 2019?" }
+    - { value: "modern", text: "Did her band debut in 2020 or later?" }
+    - { value: "classic", text: "Did her band debut before 2013?" }
+
+- key: member_count
+  level: band
+  template: "Does her band have {value} members?"
+  values:
+    - { value: "5" }
+    - { value: "4" }
+    - { value: "3" }
+    - { value: "2" }
