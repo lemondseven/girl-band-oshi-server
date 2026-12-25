@@ -114,6 +114,42 @@ func (q *Queries) GetGameForUpdate(ctx context.Context, id string) (Game, error)
 	return i, err
 }
 
+const getGameStep = `-- name: GetGameStep :one
+SELECT g.status,
+       ga.position AS question_number,
+       COALESCE(av.custom_text, REPLACE(a.template, '{value}', av.label), '')::TEXT AS question_text,
+       c.id AS character_id,
+       c.name AS character_name
+  FROM games g
+  LEFT JOIN game_answers ga ON ga.game_id = g.id AND ga.answer IS NULL
+  LEFT JOIN attribute_values av ON av.id = ga.value_id
+  LEFT JOIN attributes a ON a.id = av.attribute_id
+  LEFT JOIN game_guesses gg ON gg.game_id = g.id AND gg.is_correct IS NULL
+  LEFT JOIN characters c ON c.id = gg.character_id
+  WHERE g.id = $1
+`
+
+type GetGameStepRow struct {
+	Status         string
+	QuestionNumber sql.NullInt32
+	QuestionText   string
+	CharacterID    sql.NullInt32
+	CharacterName  sql.NullString
+}
+
+func (q *Queries) GetGameStep(ctx context.Context, id string) (GetGameStepRow, error) {
+	row := q.db.QueryRowContext(ctx, getGameStep, id)
+	var i GetGameStepRow
+	err := row.Scan(
+		&i.Status,
+		&i.QuestionNumber,
+		&i.QuestionText,
+		&i.CharacterID,
+		&i.CharacterName,
+	)
+	return i, err
+}
+
 const listAnswers = `-- name: ListAnswers :many
 SELECT value_id, answer::TEXT AS answer
   FROM game_answers

@@ -41,7 +41,30 @@ func (g *gameService) Create(ctx context.Context) (*gamesdto.GameStep, error) {
 }
 
 func (g *gameService) Get(ctx context.Context, gameId string) (*gamesdto.GameStep, error) {
-	return nil, nil
+	row, err := g.q.GetGameStep(ctx, gameId)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, domain.ErrGameNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	switch {
+	case row.Status != "playing":
+		return &gamesdto.GameStep{GameId: gameId, Type: row.Status}, nil
+	case row.QuestionNumber.Valid:
+		return &gamesdto.GameStep{
+			GameId: gameId, Type: "question",
+			Number: int(row.QuestionNumber.Int32), Text: row.QuestionText,
+		}, nil
+	case row.CharacterID.Valid:
+		return &gamesdto.GameStep{
+			GameId: gameId, Type: "guess",
+			Character: &gamesdto.Character{Id: row.CharacterID.Int32, Name: row.CharacterName.String},
+		}, nil
+	default:
+		return nil, domain.ErrInvalidStep
+	}
 }
 
 func (g *gameService) Answer(ctx context.Context, gameId string, number int32, answer domain.Answer) (*gamesdto.GameStep, error) {

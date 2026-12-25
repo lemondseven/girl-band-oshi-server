@@ -37,3 +37,17 @@ UPDATE game_guesses SET is_correct = $2
 
 -- name: WinGame :exec
 UPDATE games SET status = 'won', actual_id = $2 WHERE id = $1;
+
+-- name: GetGameStep :one
+SELECT g.status,
+       ga.position AS question_number,
+       COALESCE(av.custom_text, REPLACE(a.template, '{value}', av.label), '')::TEXT AS question_text,
+       c.id AS character_id,
+       c.name AS character_name
+  FROM games g
+  LEFT JOIN game_answers ga ON ga.game_id = g.id AND ga.answer IS NULL
+  LEFT JOIN attribute_values av ON av.id = ga.value_id
+  LEFT JOIN attributes a ON a.id = av.attribute_id
+  LEFT JOIN game_guesses gg ON gg.game_id = g.id AND gg.is_correct IS NULL
+  LEFT JOIN characters c ON c.id = gg.character_id
+  WHERE g.id = $1;

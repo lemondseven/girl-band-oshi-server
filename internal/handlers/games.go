@@ -32,7 +32,13 @@ func (g GameHandler) Create(ctx *gin.Context) {
 }
 
 func (g GameHandler) Get(ctx *gin.Context) {
-	ctx.Status(http.StatusNotImplemented)
+	step, err := g.gameService.Get(ctx.Request.Context(), ctx.Param("id"))
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.GameStep]{Code: http.StatusOK, Message: "OK", Data: step})
 }
 
 func (g GameHandler) Answer(ctx *gin.Context) {
