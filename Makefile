@@ -1,4 +1,4 @@
-.PHONY: dev stg prd build test sqlc
+.PHONY: dev stg prd build test sqlc seed
 
 dev:
 	@bash -c 'source scripts/env-dev.sh && go run ./cmd/api'
@@ -17,3 +17,6 @@ test:
 
 sqlc:
 	sqlc generate
+
+seed:
+	@bash -c 'source scripts/env-dev.sh && go run ./cmd/seed'
