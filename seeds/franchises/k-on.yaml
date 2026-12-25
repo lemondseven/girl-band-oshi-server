@@ -1,0 +1,116 @@
+franchise: "K-On!"
+bands:
+  - name: "Ho-kago Tea Time"
+    values:
+      genre: ["pop rock"]
+      era: ["classic"]
+      member_count: ["5"]
+    characters:
+      - name: "Yui Hirasawa"
+        values:
+          band: ["Ho-kago Tea Time"]
+          hair_color: ["brown"]
+          hair_style: ["short", "medium-length?"]
+          eye_color: ["brown"]
+          height: ["average"]
+          instrument: ["guitar", "vocals"]
+          instrument_type: ["Les Paul"]
+          personality: ["cheerful", "clumsy"]
+          school: ["high school", "Sakuragaoka"]
+          clothing_style: ["casual"]
+          food: ["sweets"]
+      - name: "Mio Akiyama"
+        values:
+          band: ["Ho-kago Tea Time"]
+          hair_color: ["black"]
+          hair_style: ["long", "loose"]
+          eye_color: ["gray", "blue?"]
+          height: ["average"]
+          instrument: ["bass", "vocals"]
+          instrument_type: ["Jazz Bass"]
+          personality: ["shy", "serious"]
+          school: ["high school", "Sakuragaoka"]
+          clothing_style: ["casual"]
+      - name: "Ritsu Tainaka"
+        values:
+          band: ["Ho-kago Tea Time"]
+          hair_color: ["brown"]
+          hair_style: ["short"]
+          eye_color: ["brown", "yellow?"]
+          height: ["average"]
+          instrument: ["drums"]
+          personality: ["cheerful", "mischievous"]
+          school: ["high school", "Sakuragaoka"]
+          clothing_style: ["casual", "tomboyish"]
+          hobby: ["cooking?"]
+      - name: "Tsumugi Kotobuki"
+        values:
+          band: ["Ho-kago Tea Time"]
+          hair_color: ["blonde"]
+          hair_style: ["long", "loose"]
+          eye_color: ["blue"]
+          height: ["average"]
+          instrument: ["keyboard"]
+          instrument_type: ["keytar"]
+          personality: ["gentle", "cheerful?"]
+          school: ["high school", "Sakuragaoka"]
+          clothing_style: ["elegant", "feminine"]
+          food: ["sweets", "tea or coffee"]
+      - name: "Azusa Nakano"
+        values:
+          band: ["Ho-kago Tea Time"]
+          hair_color: ["black"]
+          hair_style: ["long", "twintails"]
+          eye_color: ["brown", "red?"]
+          height: ["short"]
+          instrument: ["guitar"]
+          instrument_type: ["Mustang"]
+          personality: ["serious", "hardworking"]
+          school: ["high school", "Sakuragaoka"]
+          clothing_style: ["casual"]
+          food: ["sweets"]
+  - name: "Death Devil"
+    is_npc: true
+    values:
+      genre: ["metal"]
+      era: ["classic"]
+      member_count: ["4"]
+    characters:
+      - name: "Sawako Yamanaka"
+        values:
+          band: ["Death Devil"]
+          hair_color: ["brown"]
+          hair_style: ["long", "loose"]
+          eye_color: ["brown"]
+          height: ["tall"]
+          instrument: ["guitar", "vocals"]
+          instrument_type: ["V-shaped"]
+          personality: ["hot-tempered?", "mature", "mischievous?"]
+          school: ["not in school", "Sakuragaoka?"]
+          clothing_style: ["elegant", "punk?"]
+      - name: "Norimi Kawaguchi"
+        values:
+          band: ["Death Devil"]
+          hair_color: ["brown"]
+          hair_style: ["short", "long?"]
+          eye_color: ["pink", "red?"]
+          instrument: ["guitar"]
+          school: ["not in school", "Sakuragaoka?"]
+          clothing_style: ["punk?"]
+      - name: "Della"
+        values:
+          band: ["Death Devil"]
+          hair_color: ["brown"]
+          hair_style: ["medium-length", "long?"]
+          eye_color: ["gray"]
+          instrument: ["bass"]
+          school: ["not in school", "Sakuragaoka?"]
+      - name: "Jane"
+        values:
+          band: ["Death Devil"]
+          hair_color: ["red", "brown?"]
+          hair_style: ["long", "loose"]
+          eye_color: ["brown"]
+          instrument: ["drums"]
+          personality: ["shy?"]
+          school: ["not in school", "Sakuragaoka?"]
