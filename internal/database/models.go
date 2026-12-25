@@ -60,10 +60,12 @@ type Franchise struct {
 }
 
 type Game struct {
-	ID        string
-	Status    string
-	ActualID  sql.NullInt32
-	CreatedAt time.Time
+	ID            string
+	Status        string
+	ActualID      sql.NullInt32
+	CreatedAt     time.Time
+	SuggestedName sql.NullString
+	SuggestedBand sql.NullString
 }
 
 type GameAnswer struct {

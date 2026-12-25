@@ -148,7 +148,7 @@ func (g *gameService) Feedback(ctx context.Context, gameId string, correct bool)
 	return step, nil
 }
 
-func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int32) (*gamesdto.RevealResult, error) {
+func (g *gameService) Reveal(ctx context.Context, gameId string, req gamesdto.RevealRequest) (*gamesdto.RevealResult, error) {
 	_, err := g.q.GetGameStep(ctx, gameId)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, domain.ErrGameNotFound
@@ -157,18 +157,24 @@ func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int
 		return nil, err
 	}
 
-	character, err := g.q.GetCharacter(ctx, characterId)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, domain.ErrCharacterNotFound
-	}
-	if err != nil {
-		return nil, err
+	result := &gamesdto.RevealResult{Answers: []gamesdto.RecapAnswer{}}
+	params := database.RevealGameParams{ID: gameId}
+	if req.CharacterId > 0 {
+		character, err := g.q.GetCharacter(ctx, req.CharacterId)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, domain.ErrCharacterNotFound
+		}
+		if err != nil {
+			return nil, err
+		}
+		result.Character = &gamesdto.Character{Id: character.ID, Name: character.Name}
+		params.ActualID = sql.NullInt32{Int32: character.ID, Valid: true}
+	} else {
+		params.SuggestedName = sql.NullString{String: req.Name, Valid: true}
+		params.SuggestedBand = sql.NullString{String: req.Band, Valid: req.Band != ""}
 	}
 
-	rows, err := g.q.RevealCharacter(ctx, database.RevealCharacterParams{
-		ID:       gameId,
-		ActualID: sql.NullInt32{Int32: characterId, Valid: true},
-	})
+	rows, err := g.q.RevealGame(ctx, params)
 	if err != nil {
 		return nil, err
 	}
@@ -176,14 +182,9 @@ func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int
 		return nil, domain.ErrInvalidStep
 	}
 
-	recap, err := g.q.ListRecap(ctx, database.ListRecapParams{GameID: gameId, CharacterID: characterId})
+	recap, err := g.q.ListRecap(ctx, database.ListRecapParams{GameID: gameId, CharacterID: req.CharacterId})
 	if err != nil {
 		return nil, err
-	}
-
-	result := &gamesdto.RevealResult{
-		Character: gamesdto.Character{Id: character.ID, Name: character.Name},
-		Answers:   []gamesdto.RecapAnswer{},
 	}
 	for _, r := range recap {
 		answer := gamesdto.RecapAnswer{Number: r.Position, Text: r.QuestionText, Answer: r.Answer}

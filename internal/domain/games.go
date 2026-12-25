@@ -26,6 +26,6 @@ type GameService interface {
 	Get(ctx context.Context, gameId string) (*gamesdto.GameStep, error)
 	Answer(ctx context.Context, gameId string, number int32, answer Answer) (*gamesdto.GameStep, error)
 	Feedback(ctx context.Context, gameId string, correct bool) (*gamesdto.GameStep, error)
-	Reveal(ctx context.Context, gameId string, characterId int32) (*gamesdto.RevealResult, error)
+	Reveal(ctx context.Context, gameId string, req gamesdto.RevealRequest) (*gamesdto.RevealResult, error)
 	Characters(ctx context.Context) ([]gamesdto.CharacterOption, error)
 }

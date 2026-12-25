@@ -52,9 +52,9 @@ SELECT g.status,
   LEFT JOIN characters c ON c.id = gg.character_id
   WHERE g.id = $1;
 
--- name: RevealCharacter :execrows
-UPDATE games SET actual_id = $2
-  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL;
+-- name: RevealGame :execrows
+UPDATE games SET actual_id = $2, suggested_name = $3, suggested_band = $4
+  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL AND suggested_name IS NULL;
 
 -- name: ListRecap :many
 WITH facts AS (

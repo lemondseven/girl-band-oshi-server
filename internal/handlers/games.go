@@ -4,6 +4,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/lemondseven/girl-band-oshi-server/internal/domain"
@@ -79,14 +80,17 @@ func (g GameHandler) Feedback(ctx *gin.Context) {
 
 func (g GameHandler) Reveal(ctx *gin.Context) {
 	var req gamesdto.RevealRequest
-	if err := ctx.ShouldBindJSON(&req); err != nil {
+	err := ctx.ShouldBindJSON(&req)
+	req.Name = strings.TrimSpace(req.Name)
+	req.Band = strings.TrimSpace(req.Band)
+	if err != nil || (req.CharacterId > 0) == (req.Name != "") {
 		ctx.JSON(http.StatusBadRequest, &dto.ResponseError[any]{
-			Code: http.StatusBadRequest, Message: "character_id is required",
+			Code: http.StatusBadRequest, Message: "send either character_id or name (max 100 characters)",
 		})
 		return
 	}
 
-	result, err := g.gameService.Reveal(ctx.Request.Context(), ctx.Param("id"), req.CharacterId)
+	result, err := g.gameService.Reveal(ctx.Request.Context(), ctx.Param("id"), req)
 	if err != nil {
 		respondError(ctx, err)
 		return

@@ -10,7 +10,9 @@ type FeedbackRequest struct {
 }
 
 type RevealRequest struct {
-	CharacterId int32 `json:"character_id" binding:"required,min=1"`
+	CharacterId int32  `json:"character_id" binding:"min=0"`
+	Name        string `json:"name" binding:"max=100"`
+	Band        string `json:"band" binding:"max=100"`
 }
 
 type CharacterOption struct {
@@ -20,7 +22,7 @@ type CharacterOption struct {
 }
 
 type RevealResult struct {
-	Character Character     `json:"character"`
+	Character *Character    `json:"character"`
 	Matched   int           `json:"matched"`
 	Total     int           `json:"total"`
 	Answers   []RecapAnswer `json:"answers"`

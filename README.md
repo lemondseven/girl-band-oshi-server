@@ -12,4 +12,3 @@ This repo is the backend API, written in Go with Gin and PostgreSQL.
 
 - [ ] Rate limit per IP, especially on `POST /games`
 - [ ] Delete old games that were never finished
-- [ ] Let players type a name when their character is not in the list

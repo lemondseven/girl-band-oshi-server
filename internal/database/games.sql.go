@@ -99,7 +99,7 @@ func (q *Queries) CreateGame(ctx context.Context, id string) error {
 }
 
 const getGameForUpdate = `-- name: GetGameForUpdate :one
-SELECT id, status, actual_id, created_at FROM games WHERE id = $1 FOR UPDATE
+SELECT id, status, actual_id, created_at, suggested_name, suggested_band FROM games WHERE id = $1 FOR UPDATE
 `
 
 func (q *Queries) GetGameForUpdate(ctx context.Context, id string) (Game, error) {
@@ -110,6 +110,8 @@ func (q *Queries) GetGameForUpdate(ctx context.Context, id string) (Game, error)
 		&i.Status,
 		&i.ActualID,
 		&i.CreatedAt,
+		&i.SuggestedName,
+		&i.SuggestedBand,
 	)
 	return i, err
 }
@@ -290,18 +292,25 @@ func (q *Queries) ListWrongGuesses(ctx context.Context, gameID string) ([]ListWr
 	return items, nil
 }
 
-const revealCharacter = `-- name: RevealCharacter :execrows
-UPDATE games SET actual_id = $2
-  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL
+const revealGame = `-- name: RevealGame :execrows
+UPDATE games SET actual_id = $2, suggested_name = $3, suggested_band = $4
+  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL AND suggested_name IS NULL
 `
 
-type RevealCharacterParams struct {
-	ID       string
-	ActualID sql.NullInt32
+type RevealGameParams struct {
+	ID            string
+	ActualID      sql.NullInt32
+	SuggestedName sql.NullString
+	SuggestedBand sql.NullString
 }
 
-func (q *Queries) RevealCharacter(ctx context.Context, arg RevealCharacterParams) (int64, error) {
-	result, err := q.db.ExecContext(ctx, revealCharacter, arg.ID, arg.ActualID)
+func (q *Queries) RevealGame(ctx context.Context, arg RevealGameParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, revealGame,
+		arg.ID,
+		arg.ActualID,
+		arg.SuggestedName,
+		arg.SuggestedBand,
+	)
 	if err != nil {
 		return 0, err
 	}
