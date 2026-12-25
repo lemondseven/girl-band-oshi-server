@@ -51,3 +51,36 @@ SELECT g.status,
   LEFT JOIN game_guesses gg ON gg.game_id = g.id AND gg.is_correct IS NULL
   LEFT JOIN characters c ON c.id = gg.character_id
   WHERE g.id = $1;
+
+-- name: RevealCharacter :execrows
+UPDATE games SET actual_id = $2
+  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL;
+
+-- name: ListRecap :many
+WITH facts AS (
+  SELECT cv.value_id, av.attribute_id, cv.is_ambiguous
+    FROM character_values cv
+    JOIN attribute_values av ON av.id = cv.value_id
+    WHERE cv.character_id = @character_id
+  UNION ALL
+  SELECT bv.value_id, av.attribute_id, bv.is_ambiguous
+    FROM characters c
+    JOIN band_values bv ON bv.band_id = c.band_id
+    JOIN attribute_values av ON av.id = bv.value_id
+    WHERE c.id = @character_id
+)
+SELECT ga.position,
+       COALESCE(av.custom_text, REPLACE(a.template, '{value}', av.label))::TEXT AS question_text,
+       ga.answer::TEXT AS answer,
+       (CASE
+         WHEN f.is_ambiguous THEN 'maybe'
+         WHEN f.value_id IS NOT NULL THEN 'yes'
+         WHEN EXISTS (SELECT 1 FROM facts WHERE facts.attribute_id = av.attribute_id) THEN 'no'
+         ELSE ''
+       END)::TEXT AS expected
+  FROM game_answers ga
+  JOIN attribute_values av ON av.id = ga.value_id
+  JOIN attributes a ON a.id = av.attribute_id
+  LEFT JOIN facts f ON f.value_id = av.id
+  WHERE ga.game_id = @game_id AND ga.answer IS NOT NULL
+  ORDER BY ga.position;

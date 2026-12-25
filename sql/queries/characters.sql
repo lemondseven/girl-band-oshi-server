@@ -16,3 +16,12 @@ SELECT c.id AS character_id, av.attribute_id, bv.value_id, bv.is_ambiguous
   FROM band_values bv
   JOIN characters c ON c.band_id = bv.band_id
   JOIN attribute_values av ON av.id = bv.value_id;
+
+-- name: ListCharacterOptions :many
+SELECT c.id, c.name, b.name AS band
+  FROM characters c
+  JOIN bands b ON b.id = c.band_id
+  ORDER BY c.name, b.name;
+
+-- name: GetCharacter :one
+SELECT id, name FROM characters WHERE id = $1;

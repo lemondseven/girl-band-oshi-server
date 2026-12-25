@@ -7,3 +7,9 @@ This repo is the backend API, written in Go with Gin and PostgreSQL.
 ## Status
 
 🚧 Currently working on it. The basic server setup is in place, but the guessing game isn't playable yet.
+
+## TODO
+
+- [ ] Rate limit per IP, especially on `POST /games`
+- [ ] Delete old games that were never finished
+- [ ] Let players type a name when their character is not in the list

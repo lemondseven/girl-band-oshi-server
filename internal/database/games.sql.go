@@ -185,6 +185,76 @@ func (q *Queries) ListAnswers(ctx context.Context, gameID string) ([]ListAnswers
 	return items, nil
 }
 
+const listRecap = `-- name: ListRecap :many
+WITH facts AS (
+  SELECT cv.value_id, av.attribute_id, cv.is_ambiguous
+    FROM character_values cv
+    JOIN attribute_values av ON av.id = cv.value_id
+    WHERE cv.character_id = $2
+  UNION ALL
+  SELECT bv.value_id, av.attribute_id, bv.is_ambiguous
+    FROM characters c
+    JOIN band_values bv ON bv.band_id = c.band_id
+    JOIN attribute_values av ON av.id = bv.value_id
+    WHERE c.id = $2
+)
+SELECT ga.position,
+       COALESCE(av.custom_text, REPLACE(a.template, '{value}', av.label))::TEXT AS question_text,
+       ga.answer::TEXT AS answer,
+       (CASE
+         WHEN f.is_ambiguous THEN 'maybe'
+         WHEN f.value_id IS NOT NULL THEN 'yes'
+         WHEN EXISTS (SELECT 1 FROM facts WHERE facts.attribute_id = av.attribute_id) THEN 'no'
+         ELSE ''
+       END)::TEXT AS expected
+  FROM game_answers ga
+  JOIN attribute_values av ON av.id = ga.value_id
+  JOIN attributes a ON a.id = av.attribute_id
+  LEFT JOIN facts f ON f.value_id = av.id
+  WHERE ga.game_id = $1 AND ga.answer IS NOT NULL
+  ORDER BY ga.position
+`
+
+type ListRecapParams struct {
+	GameID      string
+	CharacterID int32
+}
+
+type ListRecapRow struct {
+	Position     int32
+	QuestionText string
+	Answer       string
+	Expected     string
+}
+
+func (q *Queries) ListRecap(ctx context.Context, arg ListRecapParams) ([]ListRecapRow, error) {
+	rows, err := q.db.QueryContext(ctx, listRecap, arg.GameID, arg.CharacterID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRecapRow
+	for rows.Next() {
+		var i ListRecapRow
+		if err := rows.Scan(
+			&i.Position,
+			&i.QuestionText,
+			&i.Answer,
+			&i.Expected,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listWrongGuesses = `-- name: ListWrongGuesses :many
 SELECT character_id, after_question
   FROM game_guesses
@@ -218,6 +288,24 @@ func (q *Queries) ListWrongGuesses(ctx context.Context, gameID string) ([]ListWr
 		return nil, err
 	}
 	return items, nil
+}
+
+const revealCharacter = `-- name: RevealCharacter :execrows
+UPDATE games SET actual_id = $2
+  WHERE id = $1 AND status = 'lost' AND actual_id IS NULL
+`
+
+type RevealCharacterParams struct {
+	ID       string
+	ActualID sql.NullInt32
+}
+
+func (q *Queries) RevealCharacter(ctx context.Context, arg RevealCharacterParams) (int64, error) {
+	result, err := q.db.ExecContext(ctx, revealCharacter, arg.ID, arg.ActualID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected()
 }
 
 const setGameStatus = `-- name: SetGameStatus :exec

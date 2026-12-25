@@ -148,8 +148,70 @@ func (g *gameService) Feedback(ctx context.Context, gameId string, correct bool)
 	return step, nil
 }
 
-func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int32) error {
-	return nil
+func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int32) (*gamesdto.RevealResult, error) {
+	_, err := g.q.GetGameStep(ctx, gameId)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, domain.ErrGameNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	character, err := g.q.GetCharacter(ctx, characterId)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, domain.ErrCharacterNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	rows, err := g.q.RevealCharacter(ctx, database.RevealCharacterParams{
+		ID:       gameId,
+		ActualID: sql.NullInt32{Int32: characterId, Valid: true},
+	})
+	if err != nil {
+		return nil, err
+	}
+	if rows == 0 {
+		return nil, domain.ErrInvalidStep
+	}
+
+	recap, err := g.q.ListRecap(ctx, database.ListRecapParams{GameID: gameId, CharacterID: characterId})
+	if err != nil {
+		return nil, err
+	}
+
+	result := &gamesdto.RevealResult{
+		Character: gamesdto.Character{Id: character.ID, Name: character.Name},
+		Answers:   []gamesdto.RecapAnswer{},
+	}
+	for _, r := range recap {
+		answer := gamesdto.RecapAnswer{Number: r.Position, Text: r.QuestionText, Answer: r.Answer}
+		if r.Expected != "" {
+			answer.Expected = &r.Expected
+		}
+		if r.Answer != "maybe" && (r.Expected == "yes" || r.Expected == "no") {
+			result.Total++
+			if r.Answer == r.Expected {
+				result.Matched++
+			}
+		}
+		result.Answers = append(result.Answers, answer)
+	}
+	return result, nil
+}
+
+func (g *gameService) Characters(ctx context.Context) ([]gamesdto.CharacterOption, error) {
+	rows, err := g.q.ListCharacterOptions(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	characters := []gamesdto.CharacterOption{}
+	for _, r := range rows {
+		characters = append(characters, gamesdto.CharacterOption{Id: r.ID, Name: r.Name, Band: r.Band})
+	}
+	return characters, nil
 }
 
 func NewGames(db *sql.DB, engine *engine.Engine) domain.GameService {

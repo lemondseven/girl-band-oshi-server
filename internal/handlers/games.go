@@ -78,7 +78,31 @@ func (g GameHandler) Feedback(ctx *gin.Context) {
 }
 
 func (g GameHandler) Reveal(ctx *gin.Context) {
-	ctx.Status(http.StatusNotImplemented)
+	var req gamesdto.RevealRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		ctx.JSON(http.StatusBadRequest, &dto.ResponseError[any]{
+			Code: http.StatusBadRequest, Message: "character_id is required",
+		})
+		return
+	}
+
+	result, err := g.gameService.Reveal(ctx.Request.Context(), ctx.Param("id"), req.CharacterId)
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.RevealResult]{Code: http.StatusOK, Message: "OK", Data: result})
+}
+
+func (g GameHandler) Characters(ctx *gin.Context) {
+	characters, err := g.gameService.Characters(ctx.Request.Context())
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[[]gamesdto.CharacterOption]{Code: http.StatusOK, Message: "OK", Data: &characters})
 }
 
 func respondError(ctx *gin.Context, err error) {
@@ -86,6 +110,8 @@ func respondError(ctx *gin.Context, err error) {
 	switch {
 	case errors.Is(err, domain.ErrGameNotFound):
 		code, message = http.StatusNotFound, err.Error()
+	case errors.Is(err, domain.ErrCharacterNotFound):
+		code, message = http.StatusBadRequest, err.Error()
 	case errors.Is(err, domain.ErrInvalidStep):
 		code, message = http.StatusConflict, err.Error()
 	default:

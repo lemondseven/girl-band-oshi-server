@@ -10,7 +10,27 @@ type FeedbackRequest struct {
 }
 
 type RevealRequest struct {
-	CharacterId int32 `json:"character_id" binding:"required"`
+	CharacterId int32 `json:"character_id" binding:"required,min=1"`
+}
+
+type CharacterOption struct {
+	Id   int32  `json:"id"`
+	Name string `json:"name"`
+	Band string `json:"band"`
+}
+
+type RevealResult struct {
+	Character Character     `json:"character"`
+	Matched   int           `json:"matched"`
+	Total     int           `json:"total"`
+	Answers   []RecapAnswer `json:"answers"`
+}
+
+type RecapAnswer struct {
+	Number   int32   `json:"number"`
+	Text     string  `json:"text"`
+	Answer   string  `json:"answer"`
+	Expected *string `json:"expected"`
 }
 
 type GameStep struct {
