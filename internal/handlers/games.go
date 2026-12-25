@@ -54,7 +54,21 @@ func (g GameHandler) Answer(ctx *gin.Context) {
 }
 
 func (g GameHandler) Feedback(ctx *gin.Context) {
-	ctx.Status(http.StatusNotImplemented)
+	var req gamesdto.FeedbackRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		ctx.JSON(http.StatusBadRequest, &dto.ResponseError[any]{
+			Code: http.StatusBadRequest, Message: "correct must be true or false",
+		})
+		return
+	}
+
+	step, err := g.gameService.Feedback(ctx.Request.Context(), ctx.Param("id"), *req.Correct)
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.GameStep]{Code: http.StatusOK, Message: "OK", Data: step})
 }
 
 func (g GameHandler) Reveal(ctx *gin.Context) {

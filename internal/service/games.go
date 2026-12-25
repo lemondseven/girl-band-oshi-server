@@ -12,6 +12,8 @@ import (
 	gonanoid "github.com/matoous/go-nanoid/v2"
 )
 
+const maxGuesses = 3
+
 type gameService struct {
 	db     *sql.DB
 	q      *database.Queries
@@ -78,7 +80,49 @@ func (g *gameService) Answer(ctx context.Context, gameId string, number int32, a
 }
 
 func (g *gameService) Feedback(ctx context.Context, gameId string, correct bool) (*gamesdto.GameStep, error) {
-	return nil, nil
+	var step *gamesdto.GameStep
+	err := g.withTx(ctx, func(q *database.Queries) error {
+		game, err := q.GetGameForUpdate(ctx, gameId)
+		if errors.Is(err, sql.ErrNoRows) {
+			return domain.ErrGameNotFound
+		}
+		if err != nil {
+			return err
+		}
+		if game.Status != "playing" {
+			return domain.ErrInvalidStep
+		}
+
+		guess, err := q.AnswerGuess(ctx, database.AnswerGuessParams{
+			GameID:    gameId,
+			IsCorrect: sql.NullBool{Bool: correct, Valid: true},
+		})
+		if errors.Is(err, sql.ErrNoRows) {
+			return domain.ErrInvalidStep
+		}
+		if err != nil {
+			return err
+		}
+
+		if correct {
+			step = &gamesdto.GameStep{GameId: gameId, Type: "won"}
+			return q.WinGame(ctx, database.WinGameParams{
+				ID:       gameId,
+				ActualID: sql.NullInt32{Int32: guess.CharacterID, Valid: true},
+			})
+		}
+		if guess.Position >= maxGuesses {
+			step = &gamesdto.GameStep{GameId: gameId, Type: "lost"}
+			return q.SetGameStatus(ctx, database.SetGameStatusParams{ID: gameId, Status: "lost"})
+		}
+
+		step, err = g.advance(ctx, q, gameId)
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	return step, nil
 }
 
 func (g *gameService) Reveal(ctx context.Context, gameId string, characterId int32) error {

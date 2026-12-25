@@ -47,6 +47,29 @@ func (q *Queries) AddQuestion(ctx context.Context, arg AddQuestionParams) error 
 	return err
 }
 
+const answerGuess = `-- name: AnswerGuess :one
+UPDATE game_guesses SET is_correct = $2
+  WHERE game_id = $1 AND is_correct IS NULL
+  RETURNING position, character_id
+`
+
+type AnswerGuessParams struct {
+	GameID    string
+	IsCorrect sql.NullBool
+}
+
+type AnswerGuessRow struct {
+	Position    int32
+	CharacterID int32
+}
+
+func (q *Queries) AnswerGuess(ctx context.Context, arg AnswerGuessParams) (AnswerGuessRow, error) {
+	row := q.db.QueryRowContext(ctx, answerGuess, arg.GameID, arg.IsCorrect)
+	var i AnswerGuessRow
+	err := row.Scan(&i.Position, &i.CharacterID)
+	return i, err
+}
+
 const answerQuestion = `-- name: AnswerQuestion :execrows
 UPDATE game_answers SET answer = $3
   WHERE game_id = $1 AND position = $2 AND answer IS NULL
@@ -172,5 +195,19 @@ type SetGameStatusParams struct {
 
 func (q *Queries) SetGameStatus(ctx context.Context, arg SetGameStatusParams) error {
 	_, err := q.db.ExecContext(ctx, setGameStatus, arg.ID, arg.Status)
+	return err
+}
+
+const winGame = `-- name: WinGame :exec
+UPDATE games SET status = 'won', actual_id = $2 WHERE id = $1
+`
+
+type WinGameParams struct {
+	ID       string
+	ActualID sql.NullInt32
+}
+
+func (q *Queries) WinGame(ctx context.Context, arg WinGameParams) error {
+	_, err := q.db.ExecContext(ctx, winGame, arg.ID, arg.ActualID)
 	return err
 }

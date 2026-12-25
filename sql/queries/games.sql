@@ -29,3 +29,11 @@ VALUES ($1, $2, $3, $4);
 
 -- name: SetGameStatus :exec
 UPDATE games SET status = $2 WHERE id = $1;
+
+-- name: AnswerGuess :one
+UPDATE game_guesses SET is_correct = $2
+  WHERE game_id = $1 AND is_correct IS NULL
+  RETURNING position, character_id;
+
+-- name: WinGame :exec
+UPDATE games SET status = 'won', actual_id = $2 WHERE id = $1;
