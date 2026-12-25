@@ -43,22 +43,22 @@ type Character struct {
 }
 
 type Question struct {
-	Id   int32 // attribute_values.id
+	Id   int32 // * attribute_values.id
 	Text string
 }
 
 type Answer struct {
 	QuestionId int32
-	Value      string // yes, maybe, no
+	Value      string // * yes | maybe | no
 }
 
 type State struct {
 	Answers    []Answer
-	Rejected   []int32 // characters that were guessed wrong
-	SinceGuess int     // questions answered since the last guess
+	Rejected   []int32 // * characters that were guessed wrong
+	SinceGuess int     // * questions answered since the last guess
 }
 
-// Step holds either a Question or a Guess, never both.
+// * Step holds either a Question or a Guess, never both.
 type Step struct {
 	Question *Question
 	Guess    *Character
@@ -67,8 +67,8 @@ type Step struct {
 type Engine struct {
 	characters []Character
 	questions  []Question
-	facts      [][]fact      // facts[character][question]
-	index      map[int32]int // question ID -> position in questions
+	facts      [][]fact      // * facts[character][question]
+	index      map[int32]int // * question ID -> position in questions
 }
 
 func Load(ctx context.Context, q *database.Queries) (*Engine, error) {
@@ -89,8 +89,8 @@ func Load(ctx context.Context, q *database.Queries) (*Engine, error) {
 
 func build(chars []database.ListCharactersRow, questions []database.ListQuestionsRow, rows []database.ListCharacterFactsRow) *Engine {
 	type key struct{ character, id int32 }
-	filled := map[key]bool{} // character + attribute
-	owned := map[key]fact{}  // character + value
+	filled := map[key]bool{} // * character + attribute
+	owned := map[key]fact{}  // * character + value
 	for _, r := range rows {
 		filled[key{r.CharacterID, r.AttributeID}] = true
 		owned[key{r.CharacterID, r.ValueID}] = factTrue
@@ -123,8 +123,8 @@ func build(chars []database.ListCharactersRow, questions []database.ListQuestion
 	return e
 }
 
-// Next decides whether to ask another question or make a guess.
-// It returns an empty Step when there is no candidate left.
+// * Next decides whether to ask another question or make a guess.
+// * It returns an empty Step when there is no candidate left.
 func (e *Engine) Next(s State) Step {
 	probs := e.posterior(s)
 	top := -1
@@ -177,7 +177,7 @@ func (e *Engine) posterior(s State) []float64 {
 	return probs
 }
 
-// pickQuestion returns one of the questions with the lowest expected entropy.
+// * pickQuestion returns one of the questions with the lowest expected entropy.
 func (e *Engine) pickQuestion(probs []float64, asked []Answer) *Question {
 	type candidate struct {
 		question int
@@ -208,7 +208,7 @@ func (e *Engine) pickQuestion(probs []float64, asked []Answer) *Question {
 	return &e.questions[candidates[rand.IntN(n)].question]
 }
 
-// useful reports whether the remaining candidates have different facts for q.
+// * useful reports whether the remaining candidates have different facts for q.
 func (e *Engine) useful(q int, probs []float64) bool {
 	first := -1
 	for i, p := range probs {
