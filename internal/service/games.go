@@ -60,7 +60,7 @@ func (g *gameService) Get(ctx context.Context, gameId string) (*gamesdto.GameSte
 	case row.CharacterID.Valid:
 		return &gamesdto.GameStep{
 			GameId: gameId, Type: "guess",
-			Character: &gamesdto.Character{Id: row.CharacterID.Int32, Name: row.CharacterName.String},
+			Character: &gamesdto.GameCharacter{Id: row.CharacterID.Int32, Name: row.CharacterName.String},
 		}, nil
 	default:
 		return nil, domain.ErrInvalidStep
@@ -167,7 +167,7 @@ func (g *gameService) Reveal(ctx context.Context, gameId string, req gamesdto.Re
 		if err != nil {
 			return nil, err
 		}
-		result.Character = &gamesdto.Character{Id: character.ID, Name: character.Name}
+		result.Character = &gamesdto.GameCharacter{Id: character.ID, Name: character.Name}
 		params.ActualID = sql.NullInt32{Int32: character.ID, Valid: true}
 	} else {
 		params.SuggestedName = sql.NullString{String: req.Name, Valid: true}
@@ -200,19 +200,6 @@ func (g *gameService) Reveal(ctx context.Context, gameId string, req gamesdto.Re
 		result.Answers = append(result.Answers, answer)
 	}
 	return result, nil
-}
-
-func (g *gameService) Characters(ctx context.Context) ([]gamesdto.CharacterOption, error) {
-	rows, err := g.q.ListCharacterOptions(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	characters := []gamesdto.CharacterOption{}
-	for _, r := range rows {
-		characters = append(characters, gamesdto.CharacterOption{Id: r.ID, Name: r.Name, Band: r.Band})
-	}
-	return characters, nil
 }
 
 func NewGames(db *sql.DB, engine *engine.Engine) domain.GameService {
@@ -264,7 +251,7 @@ func (g *gameService) advance(ctx context.Context, q *database.Queries, gameId s
 		}
 		return &gamesdto.GameStep{
 			GameId: gameId, Type: "guess",
-			Character: &gamesdto.Character{Id: next.Guess.Id, Name: next.Guess.Name},
+			Character: &gamesdto.GameCharacter{Id: next.Guess.Id, Name: next.Guess.Name},
 		}, nil
 
 	default:

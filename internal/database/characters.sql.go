@@ -8,21 +8,49 @@ package database
 import (
 	"context"
 	"database/sql"
+	"time"
 )
 
 const getCharacter = `-- name: GetCharacter :one
-SELECT id, name FROM characters WHERE id = $1
+SELECT 
+	c.id, 
+	c.name, 
+	c.img_url,
+  b.id as band_id,
+  b.name as band_name,
+	f.id as franchise_id,
+	f.name as franchise_name,
+	c.created_at 
+FROM characters c 
+JOIN bands b ON b.id = c.band_id
+JOIN franchises f ON f.id = b.franchise_id 
+WHERE c.id = $1
 `
 
 type GetCharacterRow struct {
-	ID   int32
-	Name string
+	ID            int32
+	Name          string
+	ImgUrl        sql.NullString
+	BandID        int32
+	BandName      string
+	FranchiseID   int32
+	FranchiseName string
+	CreatedAt     time.Time
 }
 
 func (q *Queries) GetCharacter(ctx context.Context, id int32) (GetCharacterRow, error) {
 	row := q.db.QueryRowContext(ctx, getCharacter, id)
 	var i GetCharacterRow
-	err := row.Scan(&i.ID, &i.Name)
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.ImgUrl,
+		&i.BandID,
+		&i.BandName,
+		&i.FranchiseID,
+		&i.FranchiseName,
+		&i.CreatedAt,
+	)
 	return i, err
 }
 
@@ -73,20 +101,35 @@ func (q *Queries) ListCharacterFacts(ctx context.Context) ([]ListCharacterFactsR
 }
 
 const listCharacterOptions = `-- name: ListCharacterOptions :many
-SELECT c.id, c.name, b.name AS band
-  FROM characters c
-  JOIN bands b ON b.id = c.band_id
-  ORDER BY c.name, b.name
+SELECT 
+	c.id, 
+	c.name, 
+	c.img_url,
+  b.id as band_id,
+  b.name as band_name,
+	f.id as franchise_id,
+	f.name as franchise_name,
+	c.created_at 
+FROM characters c 
+JOIN bands b ON b.id = c.band_id
+JOIN franchises f ON f.id = b.franchise_id
+WHERE c.name ILIKE '%' || $1::text || '%'
+ORDER BY b.name, f.name
 `
 
 type ListCharacterOptionsRow struct {
-	ID   int32
-	Name string
-	Band string
+	ID            int32
+	Name          string
+	ImgUrl        sql.NullString
+	BandID        int32
+	BandName      string
+	FranchiseID   int32
+	FranchiseName string
+	CreatedAt     time.Time
 }
 
-func (q *Queries) ListCharacterOptions(ctx context.Context) ([]ListCharacterOptionsRow, error) {
-	rows, err := q.db.QueryContext(ctx, listCharacterOptions)
+func (q *Queries) ListCharacterOptions(ctx context.Context, name string) ([]ListCharacterOptionsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listCharacterOptions, name)
 	if err != nil {
 		return nil, err
 	}
@@ -94,7 +137,16 @@ func (q *Queries) ListCharacterOptions(ctx context.Context) ([]ListCharacterOpti
 	var items []ListCharacterOptionsRow
 	for rows.Next() {
 		var i ListCharacterOptionsRow
-		if err := rows.Scan(&i.ID, &i.Name, &i.Band); err != nil {
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.ImgUrl,
+			&i.BandID,
+			&i.BandName,
+			&i.FranchiseID,
+			&i.FranchiseName,
+			&i.CreatedAt,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

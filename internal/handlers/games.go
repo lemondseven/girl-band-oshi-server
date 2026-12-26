@@ -1,8 +1,6 @@
 package handler
 
 import (
-	"errors"
-	"log"
 	"net/http"
 	"strings"
 
@@ -14,12 +12,6 @@ import (
 
 type GameHandler struct {
 	gameService domain.GameService
-}
-
-func NewGames(gameService domain.GameService) *GameHandler {
-	return &GameHandler{
-		gameService: gameService,
-	}
 }
 
 func (g GameHandler) Create(ctx *gin.Context) {
@@ -99,27 +91,8 @@ func (g GameHandler) Reveal(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.RevealResult]{Code: http.StatusOK, Message: "OK", Data: result})
 }
 
-func (g GameHandler) Characters(ctx *gin.Context) {
-	characters, err := g.gameService.Characters(ctx.Request.Context())
-	if err != nil {
-		respondError(ctx, err)
-		return
+func NewGames(gameService domain.GameService) *GameHandler {
+	return &GameHandler{
+		gameService: gameService,
 	}
-
-	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[[]gamesdto.CharacterOption]{Code: http.StatusOK, Message: "OK", Data: &characters})
-}
-
-func respondError(ctx *gin.Context, err error) {
-	code, message := http.StatusInternalServerError, "internal server error"
-	switch {
-	case errors.Is(err, domain.ErrGameNotFound):
-		code, message = http.StatusNotFound, err.Error()
-	case errors.Is(err, domain.ErrCharacterNotFound):
-		code, message = http.StatusBadRequest, err.Error()
-	case errors.Is(err, domain.ErrInvalidStep):
-		code, message = http.StatusConflict, err.Error()
-	default:
-		log.Printf("%s %s: %v", ctx.Request.Method, ctx.FullPath(), err)
-	}
-	ctx.JSON(code, &dto.ResponseError[any]{Code: code, Message: message})
 }

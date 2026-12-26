@@ -18,10 +18,34 @@ SELECT c.id AS character_id, av.attribute_id, bv.value_id, bv.is_ambiguous
   JOIN attribute_values av ON av.id = bv.value_id;
 
 -- name: ListCharacterOptions :many
-SELECT c.id, c.name, b.name AS band
-  FROM characters c
-  JOIN bands b ON b.id = c.band_id
-  ORDER BY c.name, b.name;
+SELECT 
+	c.id, 
+	c.name, 
+	c.img_url,
+  b.id as band_id,
+  b.name as band_name,
+	f.id as franchise_id,
+	f.name as franchise_name,
+	c.created_at 
+FROM characters c 
+JOIN bands b ON b.id = c.band_id
+JOIN franchises f ON f.id = b.franchise_id
+WHERE c.name ILIKE '%' || sqlc.arg(name)::text || '%'
+ORDER BY b.name, f.name;
 
 -- name: GetCharacter :one
-SELECT id, name FROM characters WHERE id = $1;
+SELECT 
+	c.id, 
+	c.name, 
+	c.img_url,
+  b.id as band_id,
+  b.name as band_name,
+	f.id as franchise_id,
+	f.name as franchise_name,
+	c.created_at 
+FROM characters c 
+JOIN bands b ON b.id = c.band_id
+JOIN franchises f ON f.id = b.franchise_id 
+WHERE c.id = $1;
+
+
