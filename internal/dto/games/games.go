@@ -22,10 +22,10 @@ type CharacterOption struct {
 }
 
 type RevealResult struct {
-	Character *Character    `json:"character"`
-	Matched   int           `json:"matched"`
-	Total     int           `json:"total"`
-	Answers   []RecapAnswer `json:"answers"`
+	Character *GameCharacter `json:"character"`
+	Matched   int            `json:"matched"`
+	Total     int            `json:"total"`
+	Answers   []RecapAnswer  `json:"answers"`
 }
 
 type RecapAnswer struct {
@@ -36,14 +36,14 @@ type RecapAnswer struct {
 }
 
 type GameStep struct {
-	GameId    string     `json:"game_id"`
-	Type      string     `json:"type"`
-	Number    int        `json:"number,omitempty"`
-	Text      string     `json:"text,omitempty"`
-	Character *Character `json:"character,omitempty"`
+	GameId    string         `json:"game_id"`
+	Type      string         `json:"type"`
+	Number    int            `json:"number,omitempty"`
+	Text      string         `json:"text,omitempty"`
+	Character *GameCharacter `json:"character,omitempty"`
 }
 
-type Character struct {
+type GameCharacter struct {
 	Id   int32  `json:"id"`
 	Name string `json:"name"`
 }

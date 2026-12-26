@@ -93,16 +93,6 @@ func (g GameHandler) Reveal(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.RevealResult]{Code: http.StatusOK, Message: "OK", Data: result})
 }
 
-func (g GameHandler) Characters(ctx *gin.Context) {
-	characters, err := g.gameService.Characters(ctx.Request.Context())
-	if err != nil {
-		respondError(ctx, err)
-		return
-	}
-
-	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[[]gamesdto.CharacterOption]{Code: http.StatusOK, Message: "OK", Data: &characters})
-}
-
 func respondError(ctx *gin.Context, err error) {
 	code, message := http.StatusInternalServerError, "internal server error"
 	switch {

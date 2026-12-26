@@ -16,9 +16,8 @@ const (
 )
 
 var (
-	ErrGameNotFound      = errors.New("game not found")
-	ErrInvalidStep       = errors.New("invalid game step")
-	ErrCharacterNotFound = errors.New("character not found")
+	ErrGameNotFound = errors.New("game not found")
+	ErrInvalidStep  = errors.New("invalid game step")
 )
 
 type GameService interface {
@@ -27,5 +26,4 @@ type GameService interface {
 	Answer(ctx context.Context, gameId string, number int32, answer Answer) (*gamesdto.GameStep, error)
 	Feedback(ctx context.Context, gameId string, correct bool) (*gamesdto.GameStep, error)
 	Reveal(ctx context.Context, gameId string, req gamesdto.RevealRequest) (*gamesdto.RevealResult, error)
-	Characters(ctx context.Context) ([]gamesdto.CharacterOption, error)
 }
