@@ -37,10 +37,16 @@ func (c CharacterHandler) GetById(ctx *gin.Context) {
 }
 
 func (c CharacterHandler) GetList(ctx *gin.Context) {
-	ctx.JSON(http.StatusNotImplemented, dto.ResponseSuccess[any]{
-		Code:    http.StatusNotImplemented,
-		Message: "Work In Progress",
-		Data:    nil,
+	characters, err := c.characterService.GetList(ctx.Request.Context())
+	if err != nil {
+		respondError(ctx, err)
+		return
+	}
+
+	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[[]charactersdto.Character]{
+		Code:    http.StatusOK,
+		Message: "OK",
+		Data:    &characters,
 	})
 }
 
