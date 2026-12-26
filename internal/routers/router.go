@@ -17,9 +17,11 @@ func Setup(sqlDb *sql.DB, engine *engine.Engine) *gin.Engine {
 	})
 
 	gameService := service.NewGames(sqlDb, engine)
+	characterService := service.NewCharacters(sqlDb)
 
 	r.GET("/", handler.Health)
 	GamesRouter(r, gameService)
+	CharactersRouter(r, characterService)
 
 	return r
 }

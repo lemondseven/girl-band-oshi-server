@@ -16,12 +16,6 @@ type GameHandler struct {
 	gameService domain.GameService
 }
 
-func NewGames(gameService domain.GameService) *GameHandler {
-	return &GameHandler{
-		gameService: gameService,
-	}
-}
-
 func (g GameHandler) Create(ctx *gin.Context) {
 	step, err := g.gameService.Create(ctx.Request.Context())
 	if err != nil {
@@ -122,4 +116,10 @@ func respondError(ctx *gin.Context, err error) {
 		log.Printf("%s %s: %v", ctx.Request.Method, ctx.FullPath(), err)
 	}
 	ctx.JSON(code, &dto.ResponseError[any]{Code: code, Message: message})
+}
+
+func NewGames(gameService domain.GameService) *GameHandler {
+	return &GameHandler{
+		gameService: gameService,
+	}
 }
