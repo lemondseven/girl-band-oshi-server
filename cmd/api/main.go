@@ -26,7 +26,7 @@ func main() {
 		log.Fatal("failed to load engine: ", err)
 	}
 
-	r := router.Setup(sqlDb, engine)
+	r := router.Setup(sqlDb, engine, cfg.CorsOrigins)
 
 	log.Printf("Server is running on port %s", cfg.AppPort)
 
