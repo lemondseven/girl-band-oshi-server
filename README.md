@@ -10,5 +10,4 @@ This repo is the backend API, written in Go with Gin and PostgreSQL.
 
 ## TODO
 
-- [ ] Rate limit per IP, especially on `POST /games`
 - [ ] Delete old games that were never finished
