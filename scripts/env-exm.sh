@@ -1,6 +1,8 @@
 export APP_ENV="development"
 export APP_PORT="8080"
 
+export CORS_ORIGINS="http://localhost:3000,http://localhost:2000"
+
 export DB_USER="YOUR_USER"
 export DB_PASSWORD="YOUR_PASSWORD"
 export DB_HOST="localhost"

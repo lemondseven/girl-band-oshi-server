@@ -3,12 +3,14 @@ package config
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 type Config struct {
-	AppEnv  string
-	AppPort string
-	DbUrl   string
+	AppEnv      string
+	AppPort     string
+	DbUrl       string
+	CorsOrigins []string
 }
 
 func Load() *Config {
@@ -21,9 +23,10 @@ func Load() *Config {
 	dbUrl := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=%s", dbUser, dbPassword, dbHost, dbPort, dbName, dbSslMode)
 
 	return &Config{
-		AppEnv:  getenv("APP_ENV", "development"),
-		AppPort: getenv("APP_PORT", "8080"),
-		DbUrl:   dbUrl,
+		AppEnv:      getenv("APP_ENV", "development"),
+		AppPort:     getenv("APP_PORT", "8080"),
+		DbUrl:       dbUrl,
+		CorsOrigins: strings.Split(getenv("CORS_ORIGINS", "http://localhost:3000"), ","),
 	}
 }
 
