@@ -9,7 +9,7 @@ import (
 
 type CharacterService interface {
 	GetById(ctx context.Context, characterId int32) (*charactersdto.Character, error)
-	GetList(ctx context.Context) ([]charactersdto.Character, error)
+	GetList(ctx context.Context, name string) ([]charactersdto.Character, error)
 }
 
 var (

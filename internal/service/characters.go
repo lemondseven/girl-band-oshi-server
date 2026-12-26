@@ -39,8 +39,8 @@ func (c *characterService) GetById(ctx context.Context, characterId int32) (*cha
 	}, nil
 }
 
-func (c *characterService) GetList(ctx context.Context) ([]charactersdto.Character, error) {
-	rows, err := c.q.ListCharacterOptions(ctx)
+func (c *characterService) GetList(ctx context.Context, name string) ([]charactersdto.Character, error) {
+	rows, err := c.q.ListCharacterOptions(ctx, name)
 
 	if err != nil {
 		return nil, err

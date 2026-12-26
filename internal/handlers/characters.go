@@ -3,6 +3,7 @@ package handler
 import (
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/lemondseven/girl-band-oshi-server/internal/domain"
@@ -37,7 +38,7 @@ func (c CharacterHandler) GetById(ctx *gin.Context) {
 }
 
 func (c CharacterHandler) GetList(ctx *gin.Context) {
-	characters, err := c.characterService.GetList(ctx.Request.Context())
+	characters, err := c.characterService.GetList(ctx.Request.Context(), strings.TrimSpace(ctx.Query("name")))
 	if err != nil {
 		respondError(ctx, err)
 		return

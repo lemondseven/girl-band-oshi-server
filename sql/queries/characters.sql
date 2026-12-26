@@ -30,6 +30,7 @@ SELECT
 FROM characters c 
 JOIN bands b ON b.id = c.band_id
 JOIN franchises f ON f.id = b.franchise_id
+WHERE c.name ILIKE '%' || sqlc.arg(name)::text || '%'
 ORDER BY b.name, f.name;
 
 -- name: GetCharacter :one

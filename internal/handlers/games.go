@@ -1,8 +1,6 @@
 package handler
 
 import (
-	"errors"
-	"log"
 	"net/http"
 	"strings"
 
@@ -91,21 +89,6 @@ func (g GameHandler) Reveal(ctx *gin.Context) {
 	}
 
 	ctx.JSON(http.StatusOK, &dto.ResponseSuccess[gamesdto.RevealResult]{Code: http.StatusOK, Message: "OK", Data: result})
-}
-
-func respondError(ctx *gin.Context, err error) {
-	code, message := http.StatusInternalServerError, "internal server error"
-	switch {
-	case errors.Is(err, domain.ErrGameNotFound):
-		code, message = http.StatusNotFound, err.Error()
-	case errors.Is(err, domain.ErrCharacterNotFound):
-		code, message = http.StatusBadRequest, err.Error()
-	case errors.Is(err, domain.ErrInvalidStep):
-		code, message = http.StatusConflict, err.Error()
-	default:
-		log.Printf("%s %s: %v", ctx.Request.Method, ctx.FullPath(), err)
-	}
-	ctx.JSON(code, &dto.ResponseError[any]{Code: code, Message: message})
 }
 
 func NewGames(gameService domain.GameService) *GameHandler {

@@ -113,6 +113,7 @@ SELECT
 FROM characters c 
 JOIN bands b ON b.id = c.band_id
 JOIN franchises f ON f.id = b.franchise_id
+WHERE c.name ILIKE '%' || $1::text || '%'
 ORDER BY b.name, f.name
 `
 
@@ -127,8 +128,8 @@ type ListCharacterOptionsRow struct {
 	CreatedAt     time.Time
 }
 
-func (q *Queries) ListCharacterOptions(ctx context.Context) ([]ListCharacterOptionsRow, error) {
-	rows, err := q.db.QueryContext(ctx, listCharacterOptions)
+func (q *Queries) ListCharacterOptions(ctx context.Context, name string) ([]ListCharacterOptionsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listCharacterOptions, name)
 	if err != nil {
 		return nil, err
 	}
