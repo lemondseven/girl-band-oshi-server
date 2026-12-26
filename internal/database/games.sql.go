@@ -98,6 +98,19 @@ func (q *Queries) CreateGame(ctx context.Context, id string) error {
 	return err
 }
 
+const deleteUnfinishedGames = `-- name: DeleteUnfinishedGames :execrows
+DELETE FROM games
+  WHERE status = 'playing' AND created_at < now() - INTERVAL '3 days'
+`
+
+func (q *Queries) DeleteUnfinishedGames(ctx context.Context) (int64, error) {
+	result, err := q.db.ExecContext(ctx, deleteUnfinishedGames)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected()
+}
+
 const getGameForUpdate = `-- name: GetGameForUpdate :one
 SELECT id, status, actual_id, created_at, suggested_name, suggested_band FROM games WHERE id = $1 FOR UPDATE
 `
