@@ -84,3 +84,7 @@ SELECT ga.position,
   LEFT JOIN facts f ON f.value_id = av.id
   WHERE ga.game_id = @game_id AND ga.answer IS NOT NULL
   ORDER BY ga.position;
+
+-- name: DeleteUnfinishedGames :execrows
+DELETE FROM games
+  WHERE status = 'playing' AND created_at < now() - INTERVAL '3 days';
